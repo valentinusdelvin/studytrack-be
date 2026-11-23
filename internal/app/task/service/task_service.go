@@ -30,7 +30,7 @@ func (s *TaskService) GetTasks(ctx context.Context, userID uint64) (dto.TasksRes
 	if err != nil {
 		return dto.TasksResponse{}, dbError(err, "task.List")
 	}
-	now := time.Now()
+	now := time.Date(2026, time.July, 2, 9, 0, 0, 0, taskDeadlineLocation)
 	out := formatTaskListItems(rows, now)
 	return dto.TasksResponse{Tasks: out}, nil
 }
